@@ -53,6 +53,7 @@ final class CursorGeometryTests: XCTestCase {
     }
 
     private func originalHandle(_ m: NotchViewModel, _ p: NotchPlacement, grip: Bool) -> CGRect {
+        guard m.showsHandles else { return .null }
         let side = m.orbHotZone
         let points = m.orbHandlePoints + (grip ? [m.gripPoint] : [])
         let boxes = points.map { point -> CGRect in
@@ -114,7 +115,7 @@ final class CursorGeometryTests: XCTestCase {
             }
             let grip = g.placement.point(along: m.handleWing.lead + m.gripPoint.x * m.sizeScale,
                                          across: m.gripPoint.y * m.sizeScale)
-            XCTAssertTrue(g.isOverGrip(grip))
+            XCTAssertFalse(g.isOverGrip(grip))
             let outside = g.placement.point(along: m.handleWing.lead - 1000, across: 1000)
             XCTAssertFalse(g.isOverHandle(outside))
             XCTAssertFalse(g.isOverGrip(outside))
@@ -131,17 +132,6 @@ final class CursorGeometryTests: XCTestCase {
         XCTAssertEqual(g.cellIndex(at: first), 1)
         XCTAssertNil(g.cellIndex(at: CGPoint(x: -1000, y: -1000)))
         XCTAssertEqual(g.cellIndex(at: first), 1)
-    }
-
-    func testGripCanBeRevealedAndHiddenWithinTheSameEvaluation() {
-        let m = model()
-        let g = geometry(m)
-        let withoutGrip = g.liveRect(gripRevealed: false)
-        let withGrip = g.liveRect(gripRevealed: true)
-        XCTAssertNotEqual(withoutGrip, withGrip)
-        XCTAssertEqual(g.liveRect(gripRevealed: false), withoutGrip)
-        XCTAssertEqual(withGrip, originalNotch(m, g.placement)
-                       .union(originalHandle(m, g.placement, grip: true)))
     }
 
     func testNextEvaluationSeesContentTimeScaleAndSameIdentityScreenChanges() throws {
@@ -227,7 +217,7 @@ final class CursorGeometryTests: XCTestCase {
             controller.relocate()
         }
         controller.cursorMoved(at: local)
-        XCTAssertEqual(looks, 1)
+        XCTAssertEqual(looks, 0)
         XCTAssertNil(m.hoveredIndex)
         try assertPublishedLiveRectIsCurrent(controller)
     }

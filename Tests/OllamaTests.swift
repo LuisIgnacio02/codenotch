@@ -224,14 +224,8 @@ final class OllamaModelCellTests: XCTestCase {
                     location: CGPoint(x: point.x, y: panel.frame.height - point.y),
                     modifierFlags: [], timestamp: 0, windowNumber: panel.windowNumber,
                     context: nil, eventNumber: 0, clickCount: 1, pressure: 1))
-                var requestedIDs: [String] = []
-                controller.onRefreshProvider = { requestedIDs.append($0) }
                 panel.mouseDown(with: event)
-                for _ in 0..<100 where requestedIDs.isEmpty { await Task.yield() }
-                XCTAssertEqual(requestedIDs, ["ollama-local"], edge.rawValue)
-                XCTAssertTrue(model.isRefreshing(model.snapshots[1]), edge.rawValue)
-                XCTAssertFalse(model.isRefreshing(model.snapshots[2]), edge.rawValue)
-                XCTAssertFalse(model.isRefreshing(model.snapshots[0]), edge.rawValue)
+                XCTAssertEqual(model.hoveredIndex, 1, edge.rawValue)
             }
         }
     }

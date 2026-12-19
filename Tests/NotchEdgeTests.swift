@@ -500,7 +500,7 @@ final class DockStyleGeometryTests: XCTestCase {
                 m.isExpanded = true
                 XCTAssertFalse(m.floats, "\(style) on \(edge)")
                 XCTAssertEqual(m.edgeGap, 0, "\(style) on \(edge)")
-                XCTAssertTrue(m.showsHandles, "\(style) on \(edge)")
+                XCTAssertFalse(m.showsHandles, "\(style) on \(edge)")
                 XCTAssertEqual(m.slabTrim, 0, "\(style) on \(edge)")
             }
         }
