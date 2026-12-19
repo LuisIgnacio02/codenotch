@@ -87,6 +87,7 @@ final class Updater: NSObject, ObservableObject, SPUUpdaterDelegate {
         guard !started else { return }
         started = true
         sparkle.automaticallyDownloadsUpdates = false
+        sparkle.automaticallyChecksForUpdates = false
         do {
             try sparkle.start()
         } catch {

@@ -476,10 +476,10 @@ final class DockStyleGeometryTests: XCTestCase {
         XCTAssertFalse(m.floats)
         XCTAssertEqual(m.drawnSurfaceStyle, .darkGlass)
         XCTAssertEqual(m.edgeGap, 0)
-        XCTAssertTrue(m.showsHandles)
+        XCTAssertFalse(m.showsHandles)
         m.isExpanded = true
         XCTAssertEqual(m.slabTrim, 0)
-        XCTAssertFalse(m.orbHandlePoints.isEmpty)
+        XCTAssertTrue(m.orbHandlePoints.isEmpty)
     }
 
     func testReduceTransparencyKeepsTheDockStyleOnTheBezel() {
@@ -489,7 +489,7 @@ final class DockStyleGeometryTests: XCTestCase {
             XCTAssertFalse(m.floats, "\(edge)")
             XCTAssertEqual(m.drawnSurfaceStyle, .solid, "\(edge)")
             XCTAssertEqual(m.edgeGap, 0, "\(edge)")
-            XCTAssertTrue(m.showsHandles, "\(edge)")
+            XCTAssertFalse(m.showsHandles, "\(edge)")
         }
     }
 

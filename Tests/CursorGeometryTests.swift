@@ -228,7 +228,7 @@ final class CursorGeometryTests: XCTestCase {
         }
         controller.cursorMoved(at: local)
         XCTAssertEqual(looks, 1)
-        XCTAssertEqual(m.hoveredIndex, 0)
+        XCTAssertNil(m.hoveredIndex)
         try assertPublishedLiveRectIsCurrent(controller)
     }
 

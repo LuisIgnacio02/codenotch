@@ -254,7 +254,7 @@ final class NotchViewModel: ObservableObject {
     /// The settings orb and the move grip hang off a flare, and a floating
     /// slab has none, so it goes without them: Settings stays in the context
     /// menu and moving stays on ⌥-drag.
-    var showsHandles: Bool { !floats }
+    var showsHandles: Bool { false }
 
     /// How much of each end the slab gives back, in design points. Open, the
     /// slab is the body alone — the length the two flares took is not slab;

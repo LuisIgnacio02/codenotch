@@ -1543,12 +1543,10 @@ final class NotchWindowController {
         // folded notch measured it twice.
         if !wasExpanded && model.isExpanded { geometry = cursorGeometry }
 
+        let overCellIndex = model.isExpanded ? geometry.cellIndex(at: local) : nil
         var target: Int?
-        if model.isExpanded, let cell = geometry.cellIndex(at: local) {
-            target = cell
-        } else if model.isExpanded, let current = model.hoveredIndex,
-                  let card = geometry.tooltipRect(index: current),
-                  card.contains(local) {
+        if let current = model.hoveredIndex, model.isExpanded,
+           overCellIndex != nil || geometry.tooltipRect(index: current)?.contains(local) == true {
             target = current
         }
 
@@ -1573,7 +1571,7 @@ final class NotchWindowController {
             model.isHoveringMove = overMove
         }
         // The grip is held, not clicked: an open hand, ready to close on it.
-        let pointing = Self.wantsPointingHand(isExpanded: model.isExpanded, cellIndex: target)
+        let pointing = Self.wantsPointingHand(isExpanded: model.isExpanded, cellIndex: overCellIndex)
             || overHandle
         setCursor(overMove ? .openHand : pointing ? .pointingHand : nil)
 
@@ -1798,9 +1796,10 @@ final class NotchWindowController {
         if notchRect.contains(local),
            let index = cellIndex(along: placement.along(of: local)),
            model.snapshots.indices.contains(index) {
-            if let onRefreshProvider {
-                let snapshot = model.snapshots[index]
-                Task { await model.refresh(snapshot, using: onRefreshProvider) }
+            clearHoverWork?.cancel()
+            clearHoverWork = nil
+            withAnimation(.spring(response: 0.18, dampingFraction: 0.85)) {
+                model.hoveredIndex = model.hoveredIndex == index ? nil : index
             }
         }
         // Anything else on an open notch does nothing. A click here used to
