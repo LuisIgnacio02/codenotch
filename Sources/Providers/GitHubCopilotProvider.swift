@@ -113,7 +113,8 @@ struct GitHubCopilotCredentials: Sendable {
         let candidates = [
             "/opt/homebrew/bin/gh",
             "/usr/local/bin/gh",
-            "/usr/bin/gh"
+            "/usr/bin/gh",
+            NSHomeDirectory() + "/.local/bin/gh"
         ]
         guard let executable = candidates.first(where: {
             FileManager.default.isExecutableFile(atPath: $0)
